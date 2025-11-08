@@ -1,0 +1,358 @@
+/* Base */
+.searchBar {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  position: relative;
+  width: 100%;
+  color: #1e293b;
+  padding: 1rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Hero Variant */
+.hero {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  color: #0f172a;
+  padding: 1.5rem;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  z-index: -1;
+  background: linear-gradient(
+    135deg,
+    rgba(14, 165, 233, 0.12),
+    rgba(6, 182, 212, 0.08)
+  );
+}
+
+/* Tabs */
+.navTabs {
+  display: flex;
+  border-bottom: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  overflow-x: auto;
+  border-radius: 8px 8px 0 0;
+  margin: -1rem -1rem 1rem -1rem;
+  padding: 0 1rem;
+}
+
+.navItem {
+  flex: 1;
+  min-width: 120px;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  font-weight: 500;
+  color: #475569;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-bottom: 2px solid transparent;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.navLink:hover {
+  color: #0369a1;
+  background: #f1f5f9;
+}
+
+.navLink.active {
+  color: #0369a1;
+  border-bottom: 2px solid #0369a1;
+  background-color: #ffffff;
+  font-weight: 600;
+}
+
+/* Form Elements */
+.formLabel {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #334155;
+  font-size: 0.875rem;
+}
+
+.formControl {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background-color: #ffffff;
+  color: #1e293b;
+}
+
+.formControl:focus {
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+  outline: none;
+}
+
+.inputGroup {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputGroup .formControl {
+  padding-left: 2.5rem;
+}
+
+.inputGroupText {
+  position: absolute;
+  left: 1rem;
+  color: #64748b;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Form Select */
+.formSelect {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.75rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Radio Buttons */
+.formCheck {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 1.5rem;
+  cursor: pointer;
+}
+
+.formCheckInput {
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 50%;
+  appearance: none;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  display: inline-block;
+  vertical-align: middle;
+  background-origin: border-box;
+  user-select: none;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.formCheckInput:checked {
+  background-color: #0ea5e9;
+  border-color: #0ea5e9;
+  background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3ccircle cx='8' cy='8' r='3'/%3e%3c/svg%3e");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.formCheckLabel {
+  font-size: 0.875rem;
+  color: #334155;
+  cursor: pointer;
+  text-transform: capitalize;
+}
+
+/* Submit Button */
+.searchButton {
+  width: 100%;
+  height: 48px;
+  font-weight: 600;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.3);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  font-size: 0.95rem;
+  margin-top: 1.5rem;
+}
+
+.searchButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.4);
+  background: linear-gradient(135deg, #0d94d8, #0270a8);
+}
+
+.searchButton:active {
+  transform: translateY(0);
+}
+
+/* Responsive Styles */
+@media (max-width: 1200px) {
+  .searchBar {
+    padding: 0.75rem;
+  }
+  
+  .hero {
+    padding: 1.25rem;
+  }
+  
+  .navLink {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .navItem {
+    min-width: 100px;
+  }
+  
+  .navLink {
+    padding: 0.75rem 0.5rem;
+  }
+  
+  .formControl {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.9rem;
+  }
+  
+  .inputGroup .formControl {
+    padding-left: 2.25rem;
+  }
+  
+  .inputGroupText {
+    left: 0.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .searchBar {
+    border-radius: 8px;
+    padding: 0.5rem;
+  }
+  
+  .hero {
+    padding: 1rem;
+  }
+  
+  .navTabs {
+    margin: -0.5rem -0.5rem 0.75rem -0.5rem;
+    padding: 0 0.5rem;
+  }
+  
+  .navItem {
+    min-width: 90px;
+  }
+  
+  .navLink {
+    padding: 0.6rem 0.4rem;
+    font-size: 0.85rem;
+  }
+  
+  .formLabel {
+    font-size: 0.8rem;
+    margin-bottom: 0.3rem;
+  }
+  
+  .formControl {
+    padding: 0.6rem 0.7rem;
+    font-size: 0.85rem;
+  }
+  
+  .inputGroup .formControl {
+    padding-left: 2rem;
+  }
+  
+  .inputGroupText {
+    left: 0.6rem;
+    font-size: 0.9rem;
+  }
+  
+  .searchButton {
+    height: 44px;
+    font-size: 0.9rem;
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .searchBar {
+    margin: 0 0.5rem;
+    border-radius: 6px;
+    padding: 0.5rem;
+  }
+  
+  .hero {
+    padding: 0.75rem;
+  }
+  
+  .navTabs {
+    margin: -0.5rem -0.5rem 0.5rem -0.5rem;
+    border-radius: 6px 6px 0 0;
+  }
+  
+  .navItem {
+    min-width: 80px;
+  }
+  
+  .navLink {
+    padding: 0.6rem 0.3rem;
+    font-size: 0.8rem;
+  }
+  
+  .formLabel {
+    font-size: 0.75rem;
+    margin-bottom: 0.25rem;
+  }
+  
+  .formControl {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.8rem;
+  }
+  
+  .inputGroup .formControl {
+    padding-left: 1.75rem;
+  }
+  
+  .inputGroupText {
+    left: 0.5rem;
+    font-size: 0.8rem;
+  }
+  
+  .searchButton {
+    height: 42px;
+    font-size: 0.85rem;
+    margin-top: 0.75rem;
+  }
+  
+  .formCheck {
+    margin-right: 1rem;
+  }
+  
+  .formCheckInput {
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-right: 0.375rem;
+  }
+  
+  .formCheckLabel {
+    font-size: 0.8rem;
+  }
+}

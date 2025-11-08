@@ -1,0 +1,290 @@
+/* Nearby Places Section */
+.nearbySection {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.nearbySection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="25" cy="25" r="1" fill="rgba(59,130,246,0.05)"/><circle cx="75" cy="75" r="1.5" fill="rgba(147,197,253,0.03)"/></svg>');
+  animation: backgroundFloat 20s ease-in-out infinite;
+}
+
+@keyframes backgroundFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Section Header */
+.sectionHeader {
+  margin-bottom: 60px;
+  position: relative;
+  z-index: 2;
+}
+
+.sectionTitle {
+  font-size: 2.75rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 1rem;
+  position: relative;
+  display: inline-block;
+}
+
+.sectionTitle::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, #3b82f6, #06b6d4);
+  border-radius: 2px;
+}
+
+.sectionSubtitle {
+  font-size: 1.125rem;
+  color: #64748b;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* Place Cards */
+.placeCard {
+  height: 380px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.08);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  background: #ffffff;
+  border: 1px solid rgba(59, 130, 246, 0.1);
+}
+
+.placeCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(59, 130, 246, 0.15);
+}
+
+.cardImageContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.cardImage {
+  object-fit: cover;
+  object-position: center;
+  transition: all 0.5s ease;
+  filter: brightness(1) blur(0px);
+}
+
+.placeCard:hover .cardImage {
+  filter: brightness(0.4) blur(2px);
+  transform: scale(1.05);
+}
+
+/* Badges */
+.distanceBadge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: rgba(59, 130, 246, 0.9);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.ratingBadge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(16, 185, 129, 0.9);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Overlay Content */
+.cardOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(30, 41, 59, 0.7) 60%,
+    rgba(30, 41, 59, 0.9) 100%
+  );
+  display: flex;
+  align-items: flex-end;
+  padding: 24px;
+  opacity: 0;
+  transition: all 0.4s ease;
+  z-index: 2;
+}
+
+.placeCard:hover .cardOverlay {
+  opacity: 1;
+  background: linear-gradient(
+    to bottom,
+    rgba(30, 41, 59, 0.4) 0%,
+    rgba(30, 41, 59, 0.8) 60%,
+    rgba(30, 41, 59, 0.95) 100%
+  );
+}
+
+.overlayContent {
+  width: 100%;
+  color: white;
+  text-align: left;
+  transform: translateY(20px);
+  transition: transform 0.4s ease;
+}
+
+.placeCard:hover .overlayContent {
+  transform: translateY(0);
+}
+
+.placeName {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: white;
+}
+
+.placeLocation {
+  font-size: 0.95rem;
+  color: #cbd5e1;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.placeDescription {
+  font-size: 0.9rem;
+  color: #e2e8f0;
+  line-height: 1.5;
+  margin-bottom: 16px;
+  display: -webkit-box;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.viewDetailsBtn {
+  background: linear-gradient(135deg, #3b82f6, #06b6d4);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.viewDetailsBtn:hover {
+  background: linear-gradient(135deg, #2563eb, #0891b2);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 991.98px) {
+  .nearbySection {
+    padding: 60px 0;
+  }
+  
+  .sectionTitle {
+    font-size: 2.25rem;
+  }
+  
+  .placeCard {
+    height: 350px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .nearbySection {
+    padding: 50px 0;
+  }
+  
+  .sectionTitle {
+    font-size: 2rem;
+  }
+  
+  .sectionSubtitle {
+    font-size: 1rem;
+  }
+  
+  .placeCard {
+    height: 320px;
+    margin-bottom: 20px;
+  }
+  
+  .overlayContent {
+    padding: 16px;
+  }
+  
+  .placeName {
+    font-size: 1.25rem;
+  }
+  
+  .placeDescription {
+    /* Removes lint warning */
+    line-clamp: 2;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .placeCard {
+    height: 280px;
+  }
+  
+  .distanceBadge,
+  .ratingBadge {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+  }
+  
+  .viewDetailsBtn {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+}
